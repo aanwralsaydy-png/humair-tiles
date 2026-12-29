@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b8892a" />
+  <title>أعمال المعلم حمير الصايدي | بلاط، رخام، بورسلان، سيراميك وجرانيت</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --surface: #ffffff;
+      --text: #241b0f;
+      --muted: #6c5a3e;
+      --gold: #b8892a;
+      --gold-dark: #8c6316;
+      --border: rgba(184, 137, 42, 0.3);
+      --danger: #b91c1c;
+      --ok: #15803d;
+      --arabesque-opacity: 0.14;
+    }
+    body.dark {
+      --bg: #14100b;
+      --surface: #1f1912;
+      --text: #f5ebd6;
+      --muted: #c7b48d;
+      --gold: #d4a43c;
+      --gold-dark: #9c721c;
+      --border: rgba(212, 164, 60, 0.34);
+      --arabesque-opacity: 0.09;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(184, 137, 42, var(--arabesque-opacity)), transparent 38%),
+        radial-gradient(circle at 85% 90%, rgba(184, 137, 42, var(--arabesque-opacity)), transparent 42%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23b8892a' stroke-opacity='0.14' stroke-width='1.1'%3E%3Cpath d='M60 6 L84 36 L114 60 L84 84 L60 114 L36 84 L6 60 L36 36 Z'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Cpath d='M60 0 V120 M0 60 H120' stroke-dasharray='3 6'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+    .arabesque-band {
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold) 0 12px,
+        transparent 12px 18px,
+        var(--gold-dark) 18px 24px,
+        transparent 24px 36px
+      );
+      border-bottom: 1px solid var(--border);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 14px rgba(184, 137, 42, 0.28);
+    }
+    .actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      border: none;
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 64px; }
+    .hero {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "❖";
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 16px;
+      font-size: 2.2rem;
+      color: var(--gold);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 3px solid var(--gold);
+      background: #e9dec6;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 14px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+    .gallery-box {
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .gallery-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      background: var(--bg);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .admin-media-list { display: grid; gap: 10px; margin-top: 12px; max-height: 240px; overflow-y: auto; }
+    .admin-media-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .admin-media-item img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+    label { display: block; font-weight: 700; margin: 10px 0 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+    }
+    footer { text-align: center; padding: 24px 12px; color: var(--muted); font-size: 0.92rem; }
+    #adminModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(12, 9, 5, 0.72);
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      max-width: 540px;
+      margin: 4vh auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .status-msg { margin-top: 10px; font-weight: 700; min-height: 22px; }
+    .ok { color: var(--ok); }
+    .err { color: var(--danger); }
+    .cfg-box {
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      background: color-mix(in srgb, var(--gold) 6%, transparent);
+    }
+    @media (max-width: 600px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .avatar { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="arabesque-band"></div>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">❖</span>
+      <span>المعلم حمير الصايدي</span>
+    </div>
+    <div class="actions">
+      <button id="themeToggleBtn" class="btn" type="button">الوضع الليلي</button>
+      <button id="adminBtn" class="btn btn-gold" type="button">الإدارة</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <img id="heroAvatar" class="avatar" src="" alt="المعلم حمير الصايدي" />
+        <div>
+          <h1 style="margin:0 0 6px;">أعمال المعلم حمير الصايدي</h1>
+          <p style="margin:0 0 12px; color:var(--muted);">
+            تنفيذ احترافي للرخام، البورسلان، السيراميك، والجرانيت — للتواصل المباشر: <strong>772150742</strong>.
+          </p>
+          <a class="btn btn-gold" style="display:inline-block; text-decoration:none;"
+             href="https://wa.me/967772150742" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="filters" id="categoryFilters">
+      <button class="chip active" type="button" data-cat="رخام">رخام</button>
+      <button class="chip" type="button" data-cat="بورسلان">بورسلان</button>
+      <button class="chip" type="button" data-cat="سيراميك">سيراميك</button>
+      <button class="chip" type="button" data-cat="جرانيت">جرانيت</button>
+    </div>
+
+    <section class="card">
+      <h2 style="margin:0 0 12px;">معرض الأعمال</h2>
+      <div id="galleryContainer" class="gallery-box">لا توجد صور حالياً.</div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;">طلب معاينة</h2>
+      <form id="inquiryForm">
+        <label for="custName">الاسم</label>
+        <input id="custName" type="text" required placeholder="اكتب اسمك الكريم" />
+        <label for="custPhone">الهاتف / واتساب</label>
+        <input id="custPhone" type="text" required placeholder="77XXXXXXX" />
+        <label for="custMaterial">الخامة</label>
+        <select id="custMaterial">
+          <option value="بورسلان">بورسلان</option>
+          <option value="رخام">رخام</option>
+          <option value="سيراميك">سيراميك</option>
+          <option value="جرانيت">جرانيت</option>
+        </select>
+        <label for="custMessage">التفاصيل</label>
+        <textarea id="custMessage" rows="3" placeholder="المساحة أو الموقع أو ملاحظات المعاينة"></textarea>
+        <button class="btn btn-gold" style="margin-top:14px; width:100%;" type="submit">إرسال الطلب</button>
+        <div id="inquiryStatus" class="status-msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <div class="arabesque-band"></div>
+  <footer>
+    أعمال المعلم حمير الصايدي • 772150742<br />
+    تطوير وإعداد: المهندس أنور محمد حمود الصايدي
+  </footer>
+
+  <!-- نافذة الإدارة -->
+  <div id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="adminTitle" style="margin:0;">❖ لوحة الإدارة</h3>
+        <button id="adminCloseBtn" class="btn" type="button">إغلاق ✕</button>
+      </div>
+
+      <!-- إعداد الاتصال بدون تعديل الكود -->
+      <div id="supabaseCfgBox" class="cfg-box">
+        <strong>ربط قاعدة البيانات (مرة واحدة فقط)</strong>
+        <label for="cfgUrl">Supabase Project URL</label>
+        <input id="cfgUrl" type="url" placeholder="https://xxxx.supabase.co" />
+        <label for="cfgKey">Supabase Anon Key</label>
+        <input id="cfgKey" type="text" placeholder="eyJhbGciOiJIUzI1NiIs..." />
+        <button id="saveCfgBtn" class="btn" style="margin-top:8px; width:100%;" type="button">حفظ الاتصال</button>
+        <div id="cfgMsg" class="status-msg"></div>
+      </div>
+
+      <div id="adminLoginBox">
+        <label for="adminEmail">البريد الإلكتروني للمسؤول</label>
+        <input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com" />
+        <label for="adminPassword">كلمة المرور</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="••••••••" />
+        <button id="adminLoginBtn" class="btn btn-gold" style="margin-top:14px; width:100%;" type="button">
+          تسجيل الدخول
+        </button>
+        <div id="adminLoginMsg" class="status-msg"></div>
+      </div>
+
+      <div id="adminPanelBox" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <strong id="adminIdentity">مسؤول (admin)</strong>
+          <button id="adminLogoutBtn" class="btn" type="button">تسجيل الخروج</button>
+        </div>
+        <label for="projTitle">عنوان المشروع / الصورة</label>
+        <input id="projTitle" type="text" placeholder="مثال: صالة رخام كريم مارفيل" />
+        <label for="projCat">التصنيف</label>
+        <select id="projCat">
+          <option value="رخام">رخام</option>
+          <option value="بورسلان">بورسلان</option>
+          <option value="سيراميك">سيراميك</option>
+          <option value="جرانيت">جرانيت</option>
+        </select>
+        <label for="projFile">صورة المشروع (تُرفع إلى project-media)</label>
+        <input id="projFile" type="file" accept="image/*" />
+        <button id="projSaveBtn" class="btn btn-gold" style="margin-top:14px; width:100%;" type="button">
+          رفع ونشر الصورة
+        </button>
+        <div id="adminPanelMsg" class="status-msg"></div>
+
+        <h4 style="margin:18px 0 6px;">الصور الحالية (للحذف السريع)</h4>
+        <div id="adminMediaList" class="admin-media-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_URL_KEY = "humair_supabase_url";
+    const STORAGE_ANON_KEY = "humair_supabase_anon_key";
+
+    let supabaseClient = null;
+    let activeCategory = "رخام";
+
+    function initSupabase() {
+      const url = (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
+      const key = (localStorage.getItem(STORAGE_ANON_KEY) || "").trim();
+      const urlInput = document.getElementById("cfgUrl");
+      const keyInput = document.getElementById("cfgKey");
+      if (urlInput) urlInput.value = url;
+      if (keyInput) keyInput.value = key;
+
+      if (window.supabase && url.startsWith("https://") && key.length > 20) {
+        supabaseClient = window.supabase.createClient(url, key);
+        document.getElementById("supabaseCfgBox").style.display = "none";
+        return true;
+      }
+      supabaseClient = null;
+      document.getElementById("supabaseCfgBox").style.display = "block";
+      return false;
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminModal").style.display = "block";
+      document.getElementById("adminLoginMsg").textContent = "";
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").style.display = "none";
+    }
+
+    function setHeroImage() {
+      const img = document.getElementById("heroAvatar");
+      if (!img) return;
+      if (supabaseClient) {
+        const { data } = supabaseClient.storage.from("project-media").getPublicUrl("humair.jpg");
+        img.src = data?.publicUrl || "humair.jpg";
+      } else {
+        img.src = "humair.jpg";
+      }
+      img.onerror = () => { img.style.display = "none"; };
+    }
+
+    async function loadGallery(category = activeCategory) {
+      const box = document.getElementById("galleryContainer");
+      if (!box) return;
+      if (!supabaseClient) {
+        box.className = "gallery-box";
+        box.textContent = "لا توجد صور حالياً.";
+        return;
+      }
+      const { data, error } = await supabaseClient
+        .from("project_media")
+        .select("id, media_url, caption, category")
+        .eq("category", category)
+        .order("created_at", { ascending: false });
+
+      if (error || !data || data.length === 0) {
+        box.className = "gallery-box";
+        box.textContent = "لا توجد صور حالياً.";
+        return;
+      }
+      box.className = "gallery-grid";
+      box.innerHTML = data.map((item) => `
+        <div class="gallery-card">
+          <img src="${item.media_url}" alt="${item.caption || category}" loading="lazy" />
+          ${item.caption ? `<div style="margin-top:6px; font-weight:700;">${item.caption}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    async function loadAdminMediaList() {
+      const list = document.getElementById("adminMediaList");
+      if (!list || !supabaseClient) return;
+      const { data, error } = await supabaseClient
+        .from("project_media")
+        .select("id, media_url, caption, category")
+        .order("created_at", { ascending: false });
+      if (error || !data || data.length === 0) {
+        list.innerHTML = `<div style="color:var(--muted);">لا توجد صور مرفوعة بعد.</div>`;
+        return;
+      }
+      list.innerHTML = data.map((item) => `
+        <div class="admin-media-item">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <img src="${item.media_url}" alt="" />
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">${item.caption || "بدون عنوان"}</div>
+              <div style="color:var(--muted); font-size:0.8rem;">${item.category || ""}</div>
+            </div>
+          </div>
+          <button class="btn btn-danger" type="button" onclick="deleteMedia('${item.id}')">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    window.deleteMedia = async function (id) {
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient.from("project_media").delete().eq("id", id);
+      if (!error) {
+        loadAdminMediaList();
+        loadGallery(activeCategory);
+      }
+    };
+
+    async function checkExistingAdminSession() {
+      if (!supabaseClient) return;
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session?.user) return;
+      const { data: profile } = await supabaseClient
+        .from("profiles")
+        .select("role, full_name")
+        .eq("id", session.user.id)
+        .single();
+      if (profile?.role === "admin") {
+        document.getElementById("adminLoginBox").style.display = "none";
+        document.getElementById("adminPanelBox").style.display = "block";
+        document.getElementById("adminIdentity").textContent = profile.full_name || "admin";
+        loadAdminMediaList();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initSupabase();
+      setHeroImage();
+      loadGallery(activeCategory);
+      checkExistingAdminSession();
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+      });
+
+      document.getElementById("adminBtn").addEventListener("click", (e) => {
+        e.preventDefault();
+        openAdminModal();
+      });
+
+      document.getElementById("adminCloseBtn").addEventListener("click", closeAdminModal);
+      document.getElementById("adminModal").addEventListener("click", (e) => {
+        if (e.target.id === "adminModal") closeAdminModal();
+      });
+
+      document.getElementById("saveCfgBtn").addEventListener("click", () => {
+        const url = document.getElementById("cfgUrl").value.trim();
+        const key = document.getElementById("cfgKey").value.trim();
+        const msg = document.getElementById("cfgMsg");
+        if (!url.startsWith("https://") || key.length < 20) {
+          msg.className = "status-msg err";
+          msg.textContent = "تأكد من لصق Project URL و Anon Key بشكل صحيح.";
+          return;
+        }
+        localStorage.setItem(STORAGE_URL_KEY, url);
+        localStorage.setItem(STORAGE_ANON_KEY, key);
+        initSupabase();
+        setHeroImage();
+        loadGallery(activeCategory);
+        msg.className = "status-msg ok";
+        msg.textContent = "تم حفظ الاتصال بنجاح.";
+      });
+
+      document.querySelectorAll("#categoryFilters .chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll("#categoryFilters .chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activeCategory = chip.dataset.cat;
+          loadGallery(activeCategory);
+        });
+      });
+
+      document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+        const msg = document.getElementById("adminLoginMsg");
+        if (!supabaseClient) {
+          msg.className = "status-msg err";
+          msg.textContent = "أدخل رابط ومفتاح Supabase في المربع أعلاه واضغط حفظ الاتصال أولاً.";
+          return;
+        }
+        const email = document.getElementById("adminEmail").value.trim();
+        const password = document.getElementById("adminPassword").value;
+        msg.className = "status-msg";
+        msg.textContent = "جاري التحقق...";
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          msg.className = "status-msg err";
+          msg.textContent = error.message;
+          return;
+        }
+
+        const { data: profile, error: pErr } = await supabaseClient
+          .from("profiles")
+          .select("role, full_name")
+          .eq("id", data.user.id)
+          .single();
+
+        if (pErr || profile?.role !== "admin") {
+          msg.className = "status-msg err";
+          msg.textContent = "هذا الحساب لا يملك صلاحية admin.";
+          return;
+        }
+
+        document.getElementById("adminLoginBox").style.display = "none";
+        document.getElementById("adminPanelBox").style.display = "block";
+        document.getElementById("adminIdentity").textContent = profile.full_name || "admin";
+        loadAdminMediaList();
+      });
+
+      document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+        if (supabaseClient) await supabaseClient.auth.signOut();
+        document.getElementById("adminPanelBox").style.display = "none";
+        document.getElementById("adminLoginBox").style.display = "block";
+      });
+
+      document.getElementById("projSaveBtn").addEventListener("click", async () => {
+        const msg = document.getElementById("adminPanelMsg");
+        const file = document.getElementById("projFile").files[0];
+        const title = document.getElementById("projTitle").value.trim();
+        const category = document.getElementById("projCat").value;
+
+        if (!supabaseClient || !file) {
+          msg.className = "status-msg err";
+          msg.textContent = "اختر صورة وتأكد من اتصال Supabase.";
+          return;
+        }
+
+        msg.className = "status-msg";
+        msg.textContent = "جاري الرفع...";
+        const safeName = `${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
+        const { error: upErr } = await supabaseClient.storage.from("project-media").upload(safeName, file);
+        if (upErr) {
+          msg.className = "status-msg err";
+          msg.textContent = upErr.message;
+          return;
+        }
+
+        const { data: pub } = supabaseClient.storage.from("project-media").getPublicUrl(safeName);
+        const { error: dbErr } = await supabaseClient.from("project_media").insert({
+          media_url: pub.publicUrl,
+          caption: title || category,
+          category
+        });
+
+        if (dbErr) {
+          msg.className = "status-msg err";
+          msg.textContent = dbErr.message;
+          return;
+        }
+
+        msg.className = "status-msg ok";
+        msg.textContent = "تم رفع ونشر الصورة بنجاح.";
+        document.getElementById("projTitle").value = "";
+        document.getElementById("projFile").value = "";
+        loadGallery(activeCategory);
+        loadAdminMediaList();
+      });
+
+      document.getElementById("inquiryForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById("inquiryStatus");
+        if (!supabaseClient) {
+          statusEl.className = "status-msg err";
+          statusEl.textContent = "فعّل ربط Supabase من نافذة الإدارة أولاً.";
+          return;
+        }
+        const payload = {
+          customer_name: document.getElementById("custName").value.trim(),
+          phone_whatsapp: document.getElementById("custPhone").value.trim(),
+          material_type: document.getElementById("custMaterial").value,
+          message: document.getElementById("custMessage").value.trim(),
+          status: "جديد"
+        };
+        const { error } = await supabaseClient.from("inquiries").insert(payload);
+        if (error) {
+          statusEl.className = "status-msg err";
+          statusEl.textContent = error.message;
+          return;
+        }
+        statusEl.className = "status-msg ok";
+        statusEl.textContent = "تم إرسال طلبك بنجاح.";
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>
