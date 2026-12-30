@@ -1,432 +1,99 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#b8892a" />
-  <title>أعمال المعلم حمير الصايدي | بلاط ورخام وبورسلان وسيراميك وجرانيت</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root{--bg:#faf6ee;--surface:#fff;--text:#241b0f;--muted:#6c5a3e;--gold:#b8892a;--gold-dark:#8c6316;--border:rgba(184,137,42,.3);--danger:#b91c1c;--ok:#15803d}
-    body.dark{--bg:#14100b;--surface:#1f1912;--text:#f5ebd6;--muted:#c7b48d;--gold:#d4a43c;--gold-dark:#9c721c;--border:rgba(212,164,60,.34)}
-    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);background-image:radial-gradient(circle at 15% 10%,rgba(184,137,42,.10),transparent 38%),radial-gradient(circle at 85% 90%,rgba(184,137,42,.10),transparent 42%);background-attachment:fixed}
-    .arabesque-band{height:12px;background:repeating-linear-gradient(90deg,var(--gold) 0 12px,transparent 12px 18px,var(--gold-dark) 18px 24px,transparent 24px 36px)}
-    header{position:sticky;top:0;z-index:500;background:var(--surface);border-bottom:2px solid var(--border);padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}.brand-badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;font-size:1.1rem}
-    .actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--border);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--surface);color:var(--text);font-family:inherit}.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;border:0}.btn-danger{background:var(--danger);color:#fff;border:0;padding:6px 10px}
-    main{max-width:960px;margin:0 auto;padding:20px 16px 64px}.hero,.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(0,0,0,.05)}
-    .hero-grid{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}.avatar{width:120px;height:120px;object-fit:cover;border-radius:18px;border:3px solid var(--gold);background:#e9dec6}
-    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer}.chip.active{background:var(--gold);color:#fff;border-color:var(--gold)}
-    .card{margin-top:14px}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.gallery-card{border:1px solid var(--border);border-radius:14px;padding:10px;background:var(--bg)}.gallery-card img{width:100%;height:180px;object-fit:cover;border-radius:10px}.gallery-card h3{font-size:1rem;margin:8px 0 3px}.empty{border:2px dashed var(--border);border-radius:16px;padding:24px;text-align:center;color:var(--muted)}
-    label{display:block;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit}footer{text-align:center;padding:24px 12px;color:var(--muted);font-size:.92rem}
-    #adminModal{display:none;position:fixed;inset:0;z-index:99999;background:rgba(12,9,5,.72);padding:18px;overflow-y:auto}.modal-box{background:var(--surface);color:var(--text);border:2px solid var(--gold);border-radius:20px;max-width:560px;margin:4vh auto;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}.modal-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:14px}.status-msg{margin-top:10px;font-weight:700;min-height:22px;overflow-wrap:anywhere}.ok{color:var(--ok)}.err{color:var(--danger)}.admin-media-list{display:grid;gap:10px;margin-top:12px;max-height:260px;overflow-y:auto}.admin-media-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}.admin-media-item img{width:48px;height:48px;object-fit:cover;border-radius:8px}.hint{font-size:.88rem;color:var(--muted);line-height:1.7}.hidden{display:none!important}
-    @media(max-width:600px){.hero-grid{grid-template-columns:1fr;text-align:center}.avatar{margin:0 auto}.modal-box{padding:16px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1f5">
+<title>أعمال المعلم حمير الصايدي | البلاط والرخام</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#eef1f5;--ink:#172033;--muted:#687386;--glass:rgba(255,255,255,.72);--line:rgba(255,255,255,.85);--gold:#c99a42;--mint:#10b981;--blue:#3459d5;--shadow:0 18px 55px rgba(40,54,83,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 12% 12%,rgba(93,157,226,.12),transparent 28%),radial-gradient(circle at 90% 34%,rgba(174,132,228,.12),transparent 30%),linear-gradient(135deg,#f5f7fa,#e9edf3);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.7}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(245,247,250,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 8px 28px rgba(42,54,78,.06)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:800}.brandmark{width:45px;height:45px;border-radius:16px;display:grid;place-items:center;color:white;background:linear-gradient(145deg,#e0b45e,#a97822);box-shadow:0 8px 18px #c99a4255;font-size:23px}.navlinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.navlinks a,.pill{border:1px solid #ffffffd9;background:#ffffffa8;padding:9px 17px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;box-shadow:inset 0 1px #fff,0 5px 14px #28344b0b}.pill.primary{color:white;border:0;background:linear-gradient(120deg,#f16b35,#d83c32);box-shadow:0 8px 20px #e35a3b55}.pill.pro{color:white;border:0;background:linear-gradient(120deg,#4169e1,#4432a8)}
+.hero{padding:56px 0 30px}.hero-panel{position:relative;overflow:hidden;border:1px solid #ffffffd9;border-radius:32px;padding:clamp(25px,5vw,58px);background:linear-gradient(125deg,#ffffffc9,#ffffff72);box-shadow:var(--shadow),inset 0 1px 0 #fff}.hero-panel:before{content:"";position:absolute;inset:-2px auto auto -2px;width:48%;height:5px;background:linear-gradient(90deg,transparent,#f3b84f,#8ab9ff,transparent);filter:blur(2px)}.hero-copy{position:relative;z-index:1;max-width:660px}.eyebrow{display:inline-block;padding:6px 15px;border-radius:999px;background:#e7f4ef;color:#087c58;font-weight:700;font-size:.88rem}.hero h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.25;margin:17px 0 12px}.hero p{color:var(--muted);font-size:1.08rem;max-width:600px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.section{padding:28px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}.section-head h2{margin:0;font-size:clamp(1.45rem,3vw,2rem)}.section-head p{margin:4px 0 0;color:var(--muted)}
+.carousel-shell{padding:12px;border-radius:30px;background:linear-gradient(145deg,#ffffffc9,#ffffff70);border:1px solid #fff;box-shadow:var(--shadow)}.carousel{position:relative;overflow:hidden;border-radius:23px;background:#dce2ea;min-height:260px;aspect-ratio:16/7}.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}.slide.active{opacity:1;pointer-events:auto}.slide img{width:100%;height:100%;object-fit:cover;display:block}.slide:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(10,17,30,.62))}.slide-caption{position:absolute;z-index:2;bottom:24px;right:28px;left:28px;color:white;text-shadow:0 2px 12px #0008}.slide-caption h3{margin:0;font-size:clamp(1.1rem,3vw,1.8rem)}.slide-caption span{font-size:.9rem;color:#f2f4f8}.carousel-controls{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid #ffffffb5;border-radius:50%;background:#ffffffd9;color:#172033;font-size:22px;box-shadow:0 5px 18px #0002}.prev{right:15px}.next{left:15px}.dots{position:absolute;z-index:4;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px}.dot{width:8px;height:8px;border:0;border-radius:20px;background:#ffffff9c;padding:0}.dot.active{width:23px;background:#fff}.empty-slide{height:100%;min-height:260px;display:grid;place-items:center;text-align:center;padding:25px;color:#566176}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}.chip{border:1px solid #fff;background:#ffffffad;color:var(--ink);border-radius:999px;padding:9px 17px;font-weight:700;box-shadow:0 5px 13px #27334a0b}.chip.active{background:linear-gradient(120deg,#3c69d9,#5944b6);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.project{overflow:hidden;border-radius:23px;background:#ffffffb8;border:1px solid white;box-shadow:0 12px 32px #27334a12;transition:transform .25s,box-shadow .25s}.project:hover{transform:translateY(-4px);box-shadow:0 18px 35px #27334a1d}.project img{width:100%;height:220px;object-fit:cover;display:block}.project-body{padding:14px 16px}.project h3{margin:0 0 4px}.muted{color:var(--muted);font-size:.92rem}.glass-card{border-radius:28px;padding:24px;background:#ffffffad;border:1px solid white;box-shadow:var(--shadow),inset 0 1px #fff}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field.full{grid-column:1/-1}label{display:block;font-weight:700;margin:4px 0 6px}input,select,textarea{width:100%;padding:12px 15px;border:1px solid #dce2eb;border-radius:16px;background:#ffffffc9;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#8aa6ed;box-shadow:0 0 0 3px #5278df1b}.submit{border:0;border-radius:999px;padding:12px 24px;background:linear-gradient(120deg,#e96a36,#d83e36);color:white;font-weight:800;box-shadow:0 8px 20px #e35a3b44}
+footer{text-align:center;padding:34px 12px;color:var(--muted)}
+#adminModal{display:none;position:fixed;inset:0;z-index:100;background:#101827a8;backdrop-filter:blur(7px);overflow:auto;padding:20px}.modal{max-width:650px;margin:4vh auto;background:#f7f9fc;border:1px solid white;border-radius:27px;padding:23px;box-shadow:0 25px 80px #0004}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.close{border:0;background:#e9edf4;border-radius:50%;width:40px;height:40px}.status{min-height:25px;margin-top:9px;font-weight:700}.ok{color:#087c58}.err{color:#b42318}.hidden{display:none!important}.admin-list{display:grid;gap:9px;margin-top:12px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px;border-radius:15px;background:#fff;border:1px solid #e3e8f0}.admin-item img{width:55px;height:55px;object-fit:cover;border-radius:10px}.delete{border:0;border-radius:999px;background:#fee4e2;color:#b42318;padding:7px 12px;font-weight:700}.note{font-size:.9rem;color:var(--muted)}
+@media(max-width:760px){.nav{padding:10px 0;align-items:flex-start}.navlinks{justify-content:flex-end}.navlinks a{padding:7px 11px;font-size:.86rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.carousel{aspect-ratio:4/3}.hero{padding-top:30px}}
+@media(max-width:520px){.nav{flex-direction:column}.navlinks{justify-content:flex-start}.grid,.form-grid{grid-template-columns:1fr}.project img{height:210px}.hero-panel{border-radius:25px}.carousel-shell{padding:7px}.carousel{aspect-ratio:1/1}.slide-caption{right:17px;left:17px;bottom:28px}}
+</style>
 </head>
 <body>
-  <div class="arabesque-band"></div>
-  <header>
-    <div class="brand"><span class="brand-badge">❖</span><span>المعلم حمير الصايدي</span></div>
-    <div class="actions"><button id="themeToggleBtn" class="btn" type="button">الوضع الليلي</button><button id="adminBtn" class="btn btn-gold" type="button">الإدارة</button></div>
-  </header>
+<header><div class="wrap nav">
+  <div class="brand"><span class="brandmark">❖</span><span>أعمال المعلم حمير الصايدي</span></div>
+  <nav class="navlinks"><a href="#home">الرئيسية</a><a href="#gallery">أعمالنا</a><a href="#request">طلب معاينة</a><button class="pill pro" id="adminOpen">لوحة المدير</button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="home"><div class="hero-panel"><div class="hero-copy">
+  <span class="eyebrow">جودة في التنفيذ • جمال في التفاصيل</span>
+  <h1>نحوّل المساحات إلى <span style="color:#b48632">تحفٍ من الجمال</span></h1>
+  <p>تنفيذ أعمال البلاط والرخام والبورسلان والسيراميك والجرانيت بعناية واهتمام بالتفاصيل.</p>
+  <div class="hero-actions"><a class="pill primary" href="https://wa.me/967772150742" target="_blank" rel="noopener">تواصل عبر واتساب</a><a class="pill" href="#gallery">استكشف أعمالنا</a></div>
+</div></div></section>
+<section class="section" id="featured"><div class="section-head"><div><h2>مختارات من أعمالنا</h2><p>صور متحركة لأعمال البلاط والرخام</p></div></div>
+<div class="carousel-shell"><div class="carousel" id="heroCarousel"><div class="empty-slide">جاري تحميل الصور المميزة...</div></div></div></section>
+<section class="section" id="gallery"><div class="section-head"><div><h2>معرض المشاريع</h2><p>تعرّف على نماذج من أعمالنا المنفذة</p></div></div>
+<div class="filters" id="filters"><button class="chip active" data-cat="الكل">الكل</button><button class="chip" data-cat="رخام">رخام</button><button class="chip" data-cat="بورسلان">بورسلان</button><button class="chip" data-cat="سيراميك">سيراميك</button><button class="chip" data-cat="جرانيت">جرانيت</button></div>
+<div class="grid" id="projectsGrid"><div class="glass-card">جاري تحميل المشاريع...</div></div></section>
+<section class="section" id="request"><div class="section-head"><div><h2>اطلب معاينة</h2><p>أرسل تفاصيل طلبك وسنتواصل معك</p></div></div>
+<div class="glass-card"><form id="inquiryForm"><div class="form-grid">
+<div class="field"><label for="custName">الاسم</label><input id="custName" required maxlength="120" placeholder="اسمك الكريم"></div>
+<div class="field"><label for="custPhone">رقم الهاتف / واتساب</label><input id="custPhone" required maxlength="30" type="tel" placeholder="رقم التواصل"></div>
+<div class="field"><label for="custMaterial">نوع الخامة</label><select id="custMaterial"><option>بورسلان</option><option>رخام</option><option>سيراميك</option><option>جرانيت</option></select></div>
+<div class="field"><label for="custArea">المساحة بالمتر (اختياري)</label><input id="custArea" type="number" min="0" step=".01" placeholder="مثال: 80"></div>
+<div class="field full"><label for="custMessage">تفاصيل الطلب</label><textarea id="custMessage" rows="3" maxlength="2000" placeholder="الموقع أو التفاصيل التي تود توضيحها"></textarea></div>
+<div class="field full"><button class="submit" id="sendInquiry" type="submit">إرسال طلب المعاينة</button><div class="status" id="inquiryStatus" role="status"></div></div>
+</div></form></div></section>
+</main>
+<footer>أعمال المعلم حمير الصايدي • <a href="tel:772150742" style="color:inherit">772150742</a></footer>
 
-  <main>
-    <section class="hero">
-      <div class="hero-grid">
-        <img id="heroAvatar" class="avatar" src="humair.jpg" alt="المعلم حمير الصايدي" />
-        <div>
-          <h1 style="margin:0 0 6px">أعمال المعلم حمير الصايدي</h1>
-          <p style="margin:0 0 12px;color:var(--muted)">تنفيذ احترافي للرخام والبورسلان والسيراميك والجرانيت — للتواصل المباشر: <strong>772150742</strong>.</p>
-          <a class="btn btn-gold" style="display:inline-block;text-decoration:none" href="https://wa.me/967772150742" target="_blank" rel="noopener">تواصل عبر واتساب</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="filters" id="categoryFilters">
-      <button class="chip active" type="button" data-cat="الكل">كل الأعمال</button>
-      <button class="chip" type="button" data-cat="رخام">رخام</button>
-      <button class="chip" type="button" data-cat="بورسلان">بورسلان</button>
-      <button class="chip" type="button" data-cat="سيراميك">سيراميك</button>
-      <button class="chip" type="button" data-cat="جرانيت">جرانيت</button>
-    </div>
-
-    <section class="card">
-      <h2 style="margin:0 0 12px">معرض الأعمال</h2>
-      <div id="galleryContainer" class="empty">جاري تحميل الأعمال...</div>
-    </section>
-
-    <section class="card">
-      <h2 style="margin:0 0 8px">طلب معاينة</h2>
-      <form id="inquiryForm">
-        <label for="custName">الاسم</label><input id="custName" type="text" required maxlength="120" placeholder="اكتب اسمك الكريم" />
-        <label for="custPhone">الهاتف / واتساب</label><input id="custPhone" type="tel" required maxlength="30" placeholder="77XXXXXXX" />
-        <label for="custMaterial">الخامة</label>
-        <select id="custMaterial"><option value="بورسلان">بورسلان</option><option value="رخام">رخام</option><option value="سيراميك">سيراميك</option><option value="جرانيت">جرانيت</option></select>
-        <label for="custArea">المساحة بالمتر المربع (اختياري)</label><input id="custArea" type="number" min="0" step="0.01" placeholder="مثال: 80" />
-        <label for="custMessage">التفاصيل</label><textarea id="custMessage" rows="3" maxlength="2000" placeholder="المساحة أو الموقع أو ملاحظات المعاينة"></textarea>
-        <button id="inquirySubmitBtn" class="btn btn-gold" style="margin-top:14px;width:100%" type="submit">إرسال الطلب</button>
-        <div id="inquiryStatus" class="status-msg" role="status"></div>
-      </form>
-    </section>
-  </main>
-
-  <div class="arabesque-band"></div>
-  <footer>أعمال المعلم حمير الصايدي • 772150742<br />تطوير وإعداد: المهندس أنور محمد حمود الصايدي</footer>
-
-  <div id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-    <div class="modal-box">
-      <div class="modal-head"><h3 id="adminTitle" style="margin:0">❖ لوحة الإدارة</h3><button id="adminCloseBtn" class="btn" type="button">إغلاق ✕</button></div>
-      <div id="adminLoginBox">
-        <p class="hint">تسجيل الدخول مخصص لحساب المدير الذي أُنشئ مسبقًا في Supabase. لا يوجد تسجيل حساب جديد من هذه الصفحة.</p>
-        <label for="adminEmail">البريد الإلكتروني للمسؤول</label><input id="adminEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني للمدير" />
-        <label for="adminPassword">كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور" />
-        <button id="adminLoginBtn" class="btn btn-gold" style="margin-top:14px;width:100%" type="button">تسجيل الدخول</button>
-        <div id="adminLoginMsg" class="status-msg" role="status"></div>
-      </div>
-      <div id="passwordRecoveryBox" class="hidden">
-        <p class="hint">أدخل كلمة المرور الجديدة لحساب المدير، ثم أعد كتابتها للتأكيد.</p>
-        <label for="newAdminPassword">كلمة المرور الجديدة</label><input id="newAdminPassword" type="password" autocomplete="new-password" minlength="8" placeholder="ثمانية أحرف على الأقل" />
-        <label for="confirmAdminPassword">تأكيد كلمة المرور</label><input id="confirmAdminPassword" type="password" autocomplete="new-password" minlength="8" placeholder="أعد كتابة كلمة المرور" />
-        <button id="saveNewPasswordBtn" class="btn btn-gold" style="margin-top:14px;width:100%" type="button">حفظ كلمة المرور الجديدة</button>
-        <div id="passwordRecoveryMsg" class="status-msg" role="status"></div>
-      </div>
-      <div id="adminPanelBox" class="hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><strong id="adminIdentity">المدير</strong><button id="adminLogoutBtn" class="btn" type="button">تسجيل الخروج</button></div>
-        <h4>إضافة عمل جديد</h4>
-        <label for="projTitle">عنوان العمل</label><input id="projTitle" type="text" maxlength="180" placeholder="مثال: أرضية بورسلان لصالة" />
-        <label for="projCat">التصنيف</label><select id="projCat"><option value="رخام">رخام</option><option value="بورسلان">بورسلان</option><option value="سيراميك">سيراميك</option><option value="جرانيت">جرانيت</option></select>
-        <label for="projLocation">الموقع (اختياري)</label><input id="projLocation" type="text" maxlength="180" placeholder="المدينة أو المنطقة" />
-        <label for="projDescription">وصف العمل (اختياري)</label><textarea id="projDescription" rows="2" maxlength="1500"></textarea>
-        <label for="projFile">صورة العمل</label><input id="projFile" type="file" accept="image/jpeg,image/png,image/webp" />
-        <button id="projSaveBtn" class="btn btn-gold" style="margin-top:14px;width:100%" type="button">رفع ونشر الصورة</button>
-        <div id="adminPanelMsg" class="status-msg" role="status"></div>
-        <h4 style="margin:18px 0 6px">الأعمال الحالية</h4><div id="adminMediaList" class="admin-media-list"></div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // هذا المفتاح من نوع Publishable، وهو مفتاح عام مخصص للاستخدام في المتصفح.
-    // يجب إبقاء سياسات RLS مفعّلة ومضبوطة في Supabase.
-    const SUPABASE_URL = "https://ydksxmkdvtwuofzazlbk.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_iDBHbz0WV1_yF4akEbUxLA_Qxb_F1uu";
-    const STORAGE_BUCKET = "project-media";
-
-    let db = null;
-    let activeCategory = "الكل";
-    let cachedProjects = [];
-    let cachedMedia = [];
-
-    const $ = (id) => document.getElementById(id);
-    function showStatus(id, message, type = "") {
-      const el = $(id);
-      el.className = "status-msg " + type;
-      el.textContent = message;
-    }
-    function escapeHtml(value) {
-      return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-    }
-    function initSupabase() {
-      if (!window.supabase || !SUPABASE_URL.startsWith("https://") || !SUPABASE_PUBLISHABLE_KEY) {
-        showStatus("inquiryStatus", "تعذر تحميل مكتبة الاتصال بقاعدة البيانات. تحقق من اتصال الإنترنت.", "err");
-        return false;
-      }
-      try {
-        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-        return true;
-      } catch (err) {
-        db = null;
-        console.error(err);
-        return false;
-      }
-    }
-    function setHeroImage() {
-      const img = $("heroAvatar");
-      img.onerror = () => { img.style.display = "none"; };
-    }
-    function openAdminModal() {
-      $("adminModal").style.display = "block";
-      showStatus("adminLoginMsg", "");
-      if (db) checkExistingAdminSession();
-    }
-    function closeAdminModal() { $("adminModal").style.display = "none"; }
-    function showPasswordRecovery() {
-      $("adminModal").style.display = "block";
-      $("adminLoginBox").classList.add("hidden");
-      $("adminPanelBox").classList.add("hidden");
-      $("passwordRecoveryBox").classList.remove("hidden");
-      showStatus("passwordRecoveryMsg", "أدخل كلمة المرور الجديدة.", "ok");
-    }
-
-    async function loadGallery() {
-      const box = $("galleryContainer");
-      if (!db) { box.className = "empty"; box.textContent = "تعذر الاتصال بقاعدة البيانات. أعد تحميل الصفحة وتحقق من الإنترنت."; return; }
-      box.className = "empty";
-      box.textContent = "جاري تحميل الأعمال...";
-      try {
-        // قراءة المشاريع المنشورة أولاً، ثم جلب صورها من project_media.
-        const { data: projects, error: projectError } = await db.from("projects")
-          .select("id,title_ar,material_type,location,description_ar,is_published")
-          .eq("is_published", true);
-        if (projectError) throw projectError;
-        cachedProjects = projects || [];
-        if (!cachedProjects.length) { box.textContent = "لا توجد أعمال منشورة حالياً."; return; }
-
-        const projectIds = cachedProjects.map(p => p.id);
-        const { data: media, error: mediaError } = await db.from("project_media")
-          .select("id,media_url,caption_ar,media_type,project_id,created_at,sort_order")
-          .in("project_id", projectIds)
-          .order("sort_order", { ascending: true });
-        if (mediaError) throw mediaError;
-        cachedMedia = media || [];
-        renderGallery();
-      } catch (err) {
-        console.error("Gallery error:", err);
-        box.className = "empty";
-        box.textContent = "تعذر تحميل معرض الأعمال: " + (err.message || "تحقق من صلاحيات القراءة وسياسات RLS.");
-      }
-    }
-    function renderGallery() {
-      const box = $("galleryContainer");
-      const projectsById = new Map(cachedProjects.map(p => [p.id, p]));
-      const items = cachedMedia.map(m => ({...m, project: projectsById.get(m.project_id)}))
-        .filter(m => m.project && (activeCategory === "الكل" || m.project.material_type === activeCategory));
-      if (!items.length) { box.className = "empty"; box.textContent = "لا توجد صور في هذا التصنيف حالياً."; return; }
-      box.className = "gallery-grid";
-      box.innerHTML = items.map(item => `
-        <article class="gallery-card">
-          <img src="${escapeHtml(item.media_url)}" alt="${escapeHtml(item.caption_ar || item.project.title_ar || "صورة عمل")}" loading="lazy">
-          <h3>${escapeHtml(item.caption_ar || item.project.title_ar || item.project.material_type || "عمل جديد")}</h3>
-          ${item.project.location ? `<div class="hint">${escapeHtml(item.project.location)}</div>` : ""}
-          ${item.project.description_ar ? `<p class="hint">${escapeHtml(item.project.description_ar)}</p>` : ""}
-        </article>`).join("");
-    }
-
-    async function checkAdminRole(user) {
-      const { data: profile, error } = await db.from("profiles")
-        .select("role,full_name").eq("id", user.id).single();
-      if (error) throw error;
-      if (profile?.role !== "admin") throw new Error("هذا الحساب لا يملك صلاحية المدير (admin).");
-      return profile;
-    }
-    async function checkExistingAdminSession() {
-      if (!db) return;
-      try {
-        const { data: { session } } = await db.auth.getSession();
-        if (!session?.user) return;
-        const profile = await checkAdminRole(session.user);
-        showAdminPanel(profile);
-      } catch (err) {
-        console.warn("Admin session check:", err.message);
-      }
-    }
-    function showAdminPanel(profile) {
-      $("adminLoginBox").classList.add("hidden");
-      $("adminPanelBox").classList.remove("hidden");
-      $("adminIdentity").textContent = profile.full_name || "المدير";
-      loadAdminMediaList();
-    }
-    async function loadAdminMediaList() {
-      const list = $("adminMediaList");
-      list.textContent = "جاري تحميل الصور...";
-      try {
-        const { data, error } = await db.from("project_media")
-          .select("id,media_url,caption_ar,project_id,created_at")
-          .order("created_at", { ascending: false });
-        if (error) throw error;
-        if (!data?.length) { list.textContent = "لا توجد صور مرفوعة بعد."; return; }
-        list.innerHTML = data.map(item => `
-          <div class="admin-media-item">
-            <div style="display:flex;align-items:center;gap:8px;min-width:0">
-              <img src="${escapeHtml(item.media_url)}" alt="">
-              <div style="min-width:0"><div style="font-weight:700;font-size:.9rem">${escapeHtml(item.caption_ar || "بدون عنوان")}</div><div class="hint">${escapeHtml(item.project_id || "")}</div></div>
-            </div>
-            <button class="btn btn-danger" type="button" data-delete-media="${escapeHtml(item.id)}">حذف</button>
-          </div>`).join("");
-      } catch (err) {
-        list.textContent = "تعذر تحميل القائمة: " + err.message;
-      }
-    }
-    async function deleteMedia(id) {
-      if (!confirm("هل تريد حذف هذه الصورة من معرض الأعمال؟")) return;
-      try {
-        const { error } = await db.from("project_media").delete().eq("id", id);
-        if (error) throw error;
-        showStatus("adminPanelMsg", "تم حذف سجل الصورة. إذا بقي الملف في Storage فسيحتاج حذفه من التخزين أيضًا.", "ok");
-        await loadAdminMediaList();
-        await loadGallery();
-      } catch (err) {
-        showStatus("adminPanelMsg", "تعذر الحذف: " + err.message, "err");
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      initSupabase();
-      if (db) {
-        db.auth.onAuthStateChange((event) => {
-          if (event === "PASSWORD_RECOVERY") showPasswordRecovery();
-        });
-        // احتياطًا إذا وصل المستخدم إلى الموقع ومعه رمز استعادة في عنوان الصفحة.
-        if (window.location.hash.includes("type=recovery")) {
-          setTimeout(showPasswordRecovery, 300);
-        }
-      }
-      setHeroImage();
-      await loadGallery();
-
-      $("themeToggleBtn").addEventListener("click", () => {
-        document.body.classList.toggle("dark");
-        localStorage.setItem("humair_theme", document.body.classList.contains("dark") ? "dark" : "light");
-      });
-      if (localStorage.getItem("humair_theme") === "dark") document.body.classList.add("dark");
-      $("adminBtn").addEventListener("click", openAdminModal);
-      $("adminCloseBtn").addEventListener("click", closeAdminModal);
-      $("adminModal").addEventListener("click", e => { if (e.target.id === "adminModal") closeAdminModal(); });
-      $("saveNewPasswordBtn").addEventListener("click", async () => {
-        const password = $("newAdminPassword").value;
-        const confirmation = $("confirmAdminPassword").value;
-        if (!password || password.length < 8) { showStatus("passwordRecoveryMsg", "اجعل كلمة المرور 8 أحرف على الأقل.", "err"); return; }
-        if (password !== confirmation) { showStatus("passwordRecoveryMsg", "كلمتا المرور غير متطابقتين.", "err"); return; }
-        $("saveNewPasswordBtn").disabled = true;
-        showStatus("passwordRecoveryMsg", "جاري حفظ كلمة المرور...");
-        try {
-          const { data, error } = await db.auth.updateUser({ password });
-          if (error) throw error;
-          $("passwordRecoveryBox").classList.add("hidden");
-          $("adminLoginBox").classList.remove("hidden");
-          $("adminPassword").value = "";
-          $("newAdminPassword").value = "";
-          $("confirmAdminPassword").value = "";
-          if (data.user) {
-            try { const profile = await checkAdminRole(data.user); showAdminPanel(profile); }
-            catch (roleError) { showStatus("adminLoginMsg", "تم تغيير كلمة المرور، لكن تعذر فتح لوحة المدير: " + roleError.message, "err"); }
-          } else {
-            showStatus("adminLoginMsg", "تم تغيير كلمة المرور بنجاح. سجّل الدخول بكلمة المرور الجديدة.", "ok");
-          }
-          // إزالة رمز الاستعادة من شريط العنوان بعد نجاح العملية.
-          history.replaceState(null, document.title, window.location.pathname + window.location.search);
-        } catch (err) {
-          showStatus("passwordRecoveryMsg", err.message || "تعذر تغيير كلمة المرور. افتح رابط الاستعادة الجديد وحاول مرة أخرى.", "err");
-        } finally { $("saveNewPasswordBtn").disabled = false; }
-      });
-
-      document.querySelectorAll("#categoryFilters .chip").forEach(chip => {
-        chip.addEventListener("click", () => {
-          document.querySelectorAll("#categoryFilters .chip").forEach(c => c.classList.remove("active"));
-          chip.classList.add("active");
-          activeCategory = chip.dataset.cat;
-          renderGallery();
-        });
-      });
-
-      $("adminLoginBtn").addEventListener("click", async () => {
-        if (!db) { showStatus("adminLoginMsg", "تعذر الاتصال بقاعدة البيانات. تحقق من الإنترنت.", "err"); return; }
-        const email = $("adminEmail").value.trim();
-        const password = $("adminPassword").value;
-        if (!email || !password) { showStatus("adminLoginMsg", "أدخل البريد الإلكتروني وكلمة المرور.", "err"); return; }
-        showStatus("adminLoginMsg", "جاري التحقق...");
-        try {
-          const { data, error } = await db.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          const profile = await checkAdminRole(data.user);
-          showAdminPanel(profile);
-        } catch (err) {
-          showStatus("adminLoginMsg", err.message || "فشل تسجيل الدخول.", "err");
-        }
-      });
-
-      $("adminLogoutBtn").addEventListener("click", async () => {
-        if (db) await db.auth.signOut();
-        $("adminPanelBox").classList.add("hidden");
-        $("adminLoginBox").classList.remove("hidden");
-        $("adminPassword").value = "";
-        showStatus("adminLoginMsg", "تم تسجيل الخروج.", "ok");
-      });
-
-      $("projSaveBtn").addEventListener("click", async () => {
-        const file = $("projFile").files[0];
-        const title = $("projTitle").value.trim();
-        const category = $("projCat").value;
-        const msgId = "adminPanelMsg";
-        if (!db || !file) { showStatus(msgId, "اختر صورة أولاً وتأكد من الاتصال.", "err"); return; }
-        if (!file.type.startsWith("image/")) { showStatus(msgId, "الملف المختار ليس صورة.", "err"); return; }
-        if (file.size > 8 * 1024 * 1024) { showStatus(msgId, "حجم الصورة أكبر من 8 ميغابايت. اختر صورة أصغر.", "err"); return; }
-        if (!title) { showStatus(msgId, "اكتب عنوان العمل أولاً.", "err"); return; }
-        $("projSaveBtn").disabled = true;
-        showStatus(msgId, "جاري رفع الصورة...");
-        let uploadedPath = "";
-        try {
-          const { data: { user } } = await db.auth.getUser();
-          if (!user) throw new Error("انتهت جلسة الدخول. سجّل الدخول مرة أخرى.");
-          await checkAdminRole(user);
-          const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-          uploadedPath = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
-          const { error: uploadError } = await db.storage.from(STORAGE_BUCKET).upload(uploadedPath, file, { upsert: false, contentType: file.type });
-          if (uploadError) throw uploadError;
-          const { data: publicData } = db.storage.from(STORAGE_BUCKET).getPublicUrl(uploadedPath);
-          const { data: project, error: projectError } = await db.from("projects").insert({
-            title_ar: title,
-            material_type: category,
-            location: $("projLocation").value.trim() || null,
-            description_ar: $("projDescription").value.trim() || null,
-            is_published: true,
-            created_by: user.id
-          }).select("id").single();
-          if (projectError) throw projectError;
-          const { error: mediaError } = await db.from("project_media").insert({
-            project_id: project.id,
-            media_url: publicData.publicUrl,
-            caption_ar: title,
-            media_type: "image"
-          });
-          if (mediaError) throw mediaError;
-          showStatus(msgId, "تم رفع العمل ونشره بنجاح.", "ok");
-          $("projTitle").value = ""; $("projLocation").value = ""; $("projDescription").value = ""; $("projFile").value = "";
-          await loadGallery(); await loadAdminMediaList();
-        } catch (err) {
-          console.error("Upload error:", err);
-          showStatus(msgId, "لم تكتمل عملية النشر: " + (err.message || "خطأ غير معروف") + " — قد تكون صلاحيات RLS أو Storage بحاجة إلى ضبط.", "err");
-        } finally {
-          $("projSaveBtn").disabled = false;
-        }
-      });
-
-      $("adminMediaList").addEventListener("click", e => {
-        const button = e.target.closest("[data-delete-media]");
-        if (button) deleteMedia(button.dataset.deleteMedia);
-      });
-
-      $("inquiryForm").addEventListener("submit", async e => {
-        e.preventDefault();
-        const button = $("inquirySubmitBtn");
-        if (!db) { showStatus("inquiryStatus", "تعذر الاتصال بقاعدة البيانات. تحقق من الإنترنت ثم أعد المحاولة.", "err"); return; }
-        const name = $("custName").value.trim();
-        const phone = $("custPhone").value.trim();
-        const areaValue = $("custArea").value.trim();
-        if (!name || !phone) { showStatus("inquiryStatus", "يرجى كتابة الاسم ورقم الهاتف.", "err"); return; }
-        const payload = {
-          customer_name: name,
-          phone_whatsapp: phone,
-          material_type: $("custMaterial").value,
-          area_sqm: areaValue ? Number(areaValue) : null,
-          message: $("custMessage").value.trim() || null,
-          status: "جديد"
-        };
-        button.disabled = true;
-        showStatus("inquiryStatus", "جاري إرسال الطلب...");
-        try {
-          const { error } = await db.from("inquiries").insert(payload);
-          if (error) throw error;
-          showStatus("inquiryStatus", "تم إرسال طلبك بنجاح. سنتواصل معك بإذن الله.", "ok");
-          $("inquiryForm").reset();
-        } catch (err) {
-          console.error("Inquiry error:", err);
-          showStatus("inquiryStatus", "تعذر إرسال الطلب: " + (err.message || "تحقق من اتصال الإنترنت وسياسات RLS في جدول inquiries."), "err");
-        } finally {
-          button.disabled = false;
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+<div id="adminModal" role="dialog" aria-modal="true"><div class="modal">
+<div class="modal-head"><h2 style="margin:0">لوحة المدير</h2><button class="close" id="adminClose" aria-label="إغلاق">✕</button></div>
+<div id="loginBox"><p class="note">الدخول مخصص لحساب المدير الموجود مسبقًا في قاعدة البيانات.</p>
+<label for="adminEmail">البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username">
+<label for="adminPassword">كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password">
+<button class="submit" id="loginBtn" style="margin-top:14px;width:100%">تسجيل الدخول</button><div class="status" id="loginStatus"></div></div>
+<div id="adminPanel" class="hidden">
+<div class="modal-head"><strong id="adminName">المدير</strong><button class="pill" id="logoutBtn">تسجيل الخروج</button></div>
+<h3>إضافة صورة إلى الأعمال والمعرض المتحرك</h3><p class="note">ستظهر أحدث خمس صور في المعرض المتحرك تلقائيًا. لاستبدال صورة، احذف الصورة القديمة ثم ارفع الجديدة.</p>
+<label for="projectTitle">عنوان العمل</label><input id="projectTitle" maxlength="180" placeholder="مثال: أرضية بورسلان">
+<label for="projectCategory">التصنيف</label><select id="projectCategory"><option>بورسلان</option><option>رخام</option><option>سيراميك</option><option>جرانيت</option></select>
+<label for="projectLocation">الموقع (اختياري)</label><input id="projectLocation" maxlength="180">
+<label for="projectDescription">وصف مختصر (اختياري)</label><textarea id="projectDescription" rows="2" maxlength="1500"></textarea>
+<label for="projectImage">الصورة</label><input id="projectImage" type="file" accept="image/jpeg,image/png,image/webp">
+<button class="submit" id="uploadBtn" style="width:100%;margin-top:13px">رفع الصورة ونشر العمل</button><div class="status" id="adminStatus"></div>
+<h3>إدارة الصور الحالية</h3><div class="admin-list" id="adminList">جاري التحميل...</div>
+</div></div></div>
+<script>
+const SUPABASE_URL="https://ydksxmkdvtwuofzazlbk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iDBHbz0WV1_yF4akEbUxLA_Qxb_F1uu";
+const BUCKET="project-media";
+let db=null,projects=[],media=[],category="الكل",slideIndex=0,slideTimer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function status(id,msg,type=""){const el=$(id);el.textContent=msg;el.className="status "+type}
+function init(){if(!window.supabase){status("inquiryStatus","تعذر تحميل مكتبة قاعدة البيانات. تحقق من الإنترنت.","err");return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)}
+async function load(){if(!db)return;try{const {data:p,error:pe}=await db.from("projects").select("id,title_ar,material_type,location,description_ar,is_published").eq("is_published",true);if(pe)throw pe;projects=p||[];if(!projects.length){media=[];render();return}const ids=projects.map(x=>x.id);const {data:m,error:me}=await db.from("project_media").select("id,media_url,caption_ar,media_type,project_id,created_at,sort_order").in("project_id",ids).order("sort_order",{ascending:true});if(me)throw me;media=m||[];render()}catch(e){$("projectsGrid").innerHTML='<div class="glass-card">تعذر تحميل الأعمال: '+esc(e.message)+'</div>';$("heroCarousel").innerHTML='<div class="empty-slide">تعذر تحميل صور المعرض. قد تكون صلاحيات القراءة بحاجة إلى مراجعة.</div>'}}
+function items(){const map=new Map(projects.map(p=>[p.id,p]));return media.map(m=>({...m,project:map.get(m.project_id)})).filter(x=>x.project)}
+function render(){const all=items();const chosen=all.filter(x=>category==="الكل"||x.project.material_type===category);$("projectsGrid").innerHTML=chosen.length?chosen.map(x=>`<article class="project"><img src="${esc(x.media_url)}" alt="${esc(x.caption_ar||x.project.title_ar||"عمل بلاط")}" loading="lazy"><div class="project-body"><h3>${esc(x.caption_ar||x.project.title_ar||"عمل جديد")}</h3><div class="muted">${esc(x.project.material_type||"")}${x.project.location?" • "+esc(x.project.location):""}</div>${x.project.description_ar?`<p class="muted">${esc(x.project.description_ar)}</p>`:""}</div></article>`).join(""):'<div class="glass-card">لا توجد أعمال منشورة في هذا التصنيف حاليًا.</div>';renderCarousel(all.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,5))}
+function renderCarousel(list){clearInterval(slideTimer);const el=$("heroCarousel");if(!list.length){el.innerHTML='<div class="empty-slide">ستظهر هنا أحدث خمس صور يضيفها المدير من لوحة التحكم.</div>';return}slideIndex=0;el.innerHTML=list.map((x,i)=>`<div class="slide ${i===0?"active":""}"><img src="${esc(x.media_url)}" alt="${esc(x.caption_ar||x.project.title_ar||"صورة من أعمالنا")}"><div class="slide-caption"><h3>${esc(x.caption_ar||x.project.title_ar||"من أعمالنا")}</h3><span>${esc(x.project.material_type||"")}${x.project.location?" • "+esc(x.project.location):""}</span></div></div>`).join("")+`<button class="carousel-controls prev" aria-label="الصورة السابقة">›</button><button class="carousel-controls next" aria-label="الصورة التالية">‹</button><div class="dots">${list.map((_,i)=>`<button class="dot ${i===0?"active":""}" data-slide="${i}" aria-label="الصورة ${i+1}"></button>`).join("")}</div>`;const show=n=>{const slides=[...el.querySelectorAll(".slide")],dots=[...el.querySelectorAll(".dot")];slideIndex=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle("active",i===slideIndex));dots.forEach((d,i)=>d.classList.toggle("active",i===slideIndex))};el.querySelector(".prev").onclick=()=>show(slideIndex-1);el.querySelector(".next").onclick=()=>show(slideIndex+1);el.querySelectorAll(".dot").forEach(d=>d.onclick=()=>show(Number(d.dataset.slide)));slideTimer=setInterval(()=>show(slideIndex+1),5000)}
+async function adminRole(user){const {data,error}=await db.from("profiles").select("role,full_name").eq("id",user.id).single();if(error)throw error;if(data?.role!=="admin")throw Error("هذا الحساب لا يملك صلاحية المدير.");return data}
+async function refreshAdmin(){const {data,error}=await db.from("project_media").select("id,media_url,caption_ar,project_id,created_at").order("created_at",{ascending:false});if(error)throw error;const list=$("adminList");list.innerHTML=data?.length?data.map(x=>`<div class="admin-item"><div style="display:flex;align-items:center;gap:9px;min-width:0"><img src="${esc(x.media_url)}" alt=""><span>${esc(x.caption_ar||"صورة بلا عنوان")}</span></div><button class="delete" data-del="${esc(x.id)}">حذف</button></div>`).join(""):"لا توجد صور مضافة."}
+$("adminOpen").onclick=()=>{$("adminModal").style.display="block";status("loginStatus","");if(db)db.auth.getSession().then(async({data})=>{if(data.session?.user)try{const p=await adminRole(data.session.user);showPanel(p)}catch(e){status("loginStatus",e.message,"err")}})};
+$("adminClose").onclick=()=>{$("adminModal").style.display="none"};$("adminModal").onclick=e=>{if(e.target.id==="adminModal")$("adminModal").style.display="none"};
+function showPanel(p){$("loginBox").classList.add("hidden");$("adminPanel").classList.remove("hidden");$("adminName").textContent=p.full_name||"المدير";refreshAdmin().catch(e=>status("adminStatus",e.message,"err"))}
+$("loginBtn").onclick=async()=>{const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password){status("loginStatus","أدخل البريد وكلمة المرور.","err");return}status("loginStatus","جارٍ التحقق...");try{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;showPanel(await adminRole(data.user))}catch(e){status("loginStatus",e.message,"err")}};
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();$("adminPanel").classList.add("hidden");$("loginBox").classList.remove("hidden");$("adminPassword").value="";status("loginStatus","تم تسجيل الخروج.","ok")};
+$("uploadBtn").onclick=async()=>{const file=$("projectImage").files[0],title=$("projectTitle").value.trim();if(!file||!title){status("adminStatus","اكتب عنوان العمل واختر صورة.","err");return}if(!["image/jpeg","image/png","image/webp"].includes(file.type)){status("adminStatus","اختر صورة JPG أو PNG أو WEBP.","err");return}if(file.size>8*1024*1024){status("adminStatus","حجم الصورة يجب ألا يتجاوز 8 ميغابايت.","err");return}const btn=$("uploadBtn");btn.disabled=true;status("adminStatus","جارٍ رفع الصورة...");let path="";try{const {data:{user}}=await db.auth.getUser();if(!user)throw Error("انتهت الجلسة، سجّل الدخول من جديد.");await adminRole(user);const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";path=`${user.id}/${Date.now()}.${ext}`;const {error:upErr}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});if(upErr)throw upErr;const {data:urlData}=db.storage.from(BUCKET).getPublicUrl(path);const {data:project,error:prErr}=await db.from("projects").insert({title_ar:title,material_type:$("projectCategory").value,location:$("projectLocation").value.trim()||null,description_ar:$("projectDescription").value.trim()||null,is_published:true,created_by:user.id}).select("id").single();if(prErr)throw prErr;const {error:medErr}=await db.from("project_media").insert({project_id:project.id,media_url:urlData.publicUrl,caption_ar:title,media_type:"image"});if(medErr)throw medErr;status("adminStatus","تم رفع العمل ونشره. ستظهر صورته ضمن أحدث خمس صور.","ok");$("projectTitle").value="";$("projectLocation").value="";$("projectDescription").value="";$("projectImage").value="";await load();await refreshAdmin()}catch(e){status("adminStatus","تعذر إكمال الرفع: "+e.message+" — قد تحتاج صلاحيات الجداول أو Storage إلى مراجعة.","err")}finally{btn.disabled=false}};
+$("adminList").onclick=async e=>{const b=e.target.closest("[data-del]");if(!b)return;if(!confirm("هل تريد حذف سجل هذه الصورة؟"))return;try{const {error}=await db.from("project_media").delete().eq("id",b.dataset.del);if(error)throw error;status("adminStatus","تم حذف سجل الصورة. قد يبقى الملف الأصلي في Storage.","ok");await load();await refreshAdmin()}catch(err){status("adminStatus","تعذر الحذف: "+err.message,"err")}};
+$("filters").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;$("filters").querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()};
+$("inquiryForm").onsubmit=async e=>{e.preventDefault();if(!db){status("inquiryStatus","قاعدة البيانات غير متاحة حاليًا.","err");return}const btn=$("sendInquiry");btn.disabled=true;try{const area=$("custArea").value.trim();const {error}=await db.from("inquiries").insert({customer_name:$("custName").value.trim(),phone_whatsapp:$("custPhone").value.trim(),material_type:$("custMaterial").value,area_sqm:area?Number(area):null,message:$("custMessage").value.trim()||null,status:"جديد"});if(error)throw error;status("inquiryStatus","وصل طلبك بنجاح، شكرًا لتواصلك معنا.","ok");$("inquiryForm").reset()}catch(err){status("inquiryStatus","تعذر إرسال الطلب: "+err.message,"err")}finally{btn.disabled=false}};
+document.addEventListener("DOMContentLoaded",async()=>{init();if(db)await load()});
+</script>
+</body></html>
